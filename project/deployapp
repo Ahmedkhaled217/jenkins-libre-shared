@@ -1,0 +1,18 @@
+def call(Map config = [:]) {
+
+    def imageName     = config.image ?: 'ahmedkhaled217/sysadmin-java'
+    def tag           = config.tag   ?: 'latest'
+    def containerName = config.container ?: 'sysadmin-app'
+    def port          = config.port ?: 10000
+
+    echo "Deploying ${imageName}:${tag} on port ${port}"
+
+    sh "docker rm -f ${containerName} || true"
+
+    sh """
+        docker run -d \
+        --name ${containerName} \
+        -p ${port}:8080 \
+        ${imageName}:${tag}
+    """
+}
